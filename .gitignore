@@ -1,0 +1,5 @@
+habits.json
+.idea/
+venv/
+.venv/
+__pycache__/
