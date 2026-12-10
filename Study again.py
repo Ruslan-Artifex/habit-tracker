@@ -17,6 +17,27 @@ def load_habits():
         loaded = {}
     return loaded
 
+
+def choose_habit(habits,question):
+    if len(habits) == 0:
+        print('А тут ще нема нічого')
+        return
+    else:
+        show_habits(habits)
+
+    while True:
+        try:
+            user_enters = int(input(question))
+            if 1 <= user_enters <= len(habits):
+                names = list(habits)
+                name = names[user_enters - 1]
+                return name
+            else:
+                print(f'Ти десь бачиш {user_enters}????\nВийди і зайди нормально')
+        except ValueError:
+            print('Це шось не то, спробуй знову')
+
+
 def show_habits(habits):
     for number, name in enumerate(habits, 1):
         print(f'{number}. {name}')
@@ -48,25 +69,16 @@ def delete_habit(habits):
             print('Це шось не то, спробуй знову')
 
 def mark_done(habits):
-    if len(habits) == 0:
-        print('А тут ще нема нічого')
+    name = choose_habit(habits, 'Що ж ти виконав сьогодні?\n')
+    if name is None:
+        return
+    data_habit = str(date.today())
+    if data_habit in habits[name]:
+        print('Сьогодні вже відмічено бро!')
     else:
-        show_habits(habits)
-        try:
-            select_habit = int(input('Що ж ти виконав сьогодні?\n'))
-            if 1 <= select_habit <= len(habits):
-                names = list(habits)
-                name = names[select_habit - 1]
-                data_habit = str(date.today())
-                if data_habit in habits[name]:
-                    print('Сьогодні вже відмічено бро!')
-                else:
-                    habits[name].append(data_habit)
-                    print(f'Звичку {name} відмічено на {data_habit} ')
-            else:
-                print(f'Де ти тут бачиш {select_habit}')
-        except ValueError:
-            print('Це шось не то, спробуй знову')
+        habits[name].append(data_habit)
+        print(f'Звичку {name} відмічено на {data_habit} ')
+
 
 
 
