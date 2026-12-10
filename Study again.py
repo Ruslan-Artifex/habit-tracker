@@ -1,5 +1,7 @@
 import json
 
+from datetime import date, timedelta
+
 
 def save_habits(habits):
 
@@ -14,8 +16,6 @@ def load_habits():
     except FileNotFoundError:
         loaded = {}
     return loaded
-
-
 
 def show_habits(habits):
     for number, name in enumerate(habits, 1):
@@ -47,6 +47,29 @@ def delete_habit(habits):
         except ValueError:
             print('Це шось не то, спробуй знову')
 
+def mark_done(habits):
+    if len(habits) == 0:
+        print('А тут ще нема нічого')
+    else:
+        show_habits(habits)
+        try:
+            select_habit = int(input('Що ж ти виконав сьогодні?\n'))
+            if 1 <= select_habit <= len(habits):
+                names = list(habits)
+                name = names[select_habit - 1]
+                data_habit = str(date.today())
+                if data_habit in habits[name]:
+                    print('Сьогодні вже відмічено бро!')
+                else:
+                    habits[name].append(data_habit)
+                    print(f'Звичку {name} відмічено на {data_habit} ')
+            else:
+                print(f'Де ти тут бачиш {select_habit}')
+        except ValueError:
+            print('Це шось не то, спробуй знову')
+
+
+
 habits = load_habits()
 
 while True:
@@ -54,6 +77,7 @@ while True:
     print('1. Мої звички')
     print('2. Додати звичку')
     print('3. Видалити звичку')
+    print('4. Відмітити звичку')
     print('0. Вихід')
     choices = input('Виберіть пункт: ').strip()
 
@@ -70,6 +94,9 @@ while True:
 
     elif choices == '3':
         delete_habit(habits)
+        save_habits(habits)
+    elif choices == '4':
+        mark_done(habits)
         save_habits(habits)
 
     elif choices == '0':
