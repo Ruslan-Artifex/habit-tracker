@@ -43,7 +43,7 @@ def choose_habit(habits,question):
 
 def show_habits(habits):
     for number, name in enumerate(habits, 1):
-        print(f'{number}. {name}')
+        print(f'{number}. {name} (серія {get_streak(habits[name])})')
 
 def add_habit(habits):
     name = input('0.Скасувати\nНазва звички: ').strip()
@@ -80,6 +80,16 @@ def mark_done(habits):
         habits[name].append(data_habit)
         print(f'Звичку {name} відмічено на {data_habit} ')
 
+def get_streak(dates):
+    series = 0
+    data_habit = date.today()
+    while True:
+        if str(data_habit) in dates:
+            series += 1
+            data_habit -= timedelta(days=1)
+        else:
+            break
+    return series
 
 
 
