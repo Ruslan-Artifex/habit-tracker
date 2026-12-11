@@ -28,6 +28,9 @@ def choose_habit(habits,question):
     while True:
         try:
             user_enters = int(input(question))
+            if user_enters == 0:
+                print('Скасовано')
+                return
             if 1 <= user_enters <= len(habits):
                 names = list(habits)
                 name = names[user_enters - 1]
@@ -43,33 +46,31 @@ def show_habits(habits):
         print(f'{number}. {name}')
 
 def add_habit(habits):
-    name = input('Назва звички: ').strip()
-    if name in habits:
+    name = input('0.Скасувати\nНазва звички: ').strip()
+    if name == '0':
+        print('Скасовано')
+        return
+    if not name:
+        print('Ти, бро, ще нічогісінько не написав ану давай но нормально напиши свою звичку!')
+    elif name in habits:
         print('Така звичка вже є')
     else:
         habits[name] = []
         print(f'Звичка {name} додана успішно!')
 
-def delete_habit(habits):
-    if len(habits) == 0:
-        print('А тут ще нема нічого')
-    else:
-        show_habits(habits)
-        try:
-            select_delete = int(input(f'Виберіть нумерацію звички:'))
 
-            if 1 <= select_delete <= len(habits):
-                names = list(habits)
-                name = names[select_delete - 1]
-                habits.pop(name)
-                print(f'Звичка {name} успішно видалена')
-            else:
-                print(f'Ти десь бачиш {select_delete}????\nВийди і зайди нормально')
-        except ValueError:
-            print('Це шось не то, спробуй знову')
+
+
+def delete_habit(habits):
+    name = choose_habit(habits, '0.Скасувати\nВиберіть нумерацію звички:')
+    if name is None:
+        return
+    habits.pop(name)
+    print(f'Звичка {name} успішно видалена')
+
 
 def mark_done(habits):
-    name = choose_habit(habits, 'Що ж ти виконав сьогодні?\n')
+    name = choose_habit(habits, '0.Скасувати\nЩо ж ти виконав сьогодні?\n')
     if name is None:
         return
     data_habit = str(date.today())
