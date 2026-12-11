@@ -59,8 +59,6 @@ def add_habit(habits):
         print(f'Звичка {name} додана успішно!')
 
 
-
-
 def delete_habit(habits):
     name = choose_habit(habits, '0.Скасувати\nВиберіть нумерацію звички:')
     if name is None:
