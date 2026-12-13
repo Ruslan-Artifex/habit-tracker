@@ -81,6 +81,8 @@ def mark_done(habits):
 def get_streak(dates):
     series = 0
     data_habit = date.today()
+    if str(data_habit) not in dates:
+        data_habit -= timedelta(days=1)
     while True:
         if str(data_habit) in dates:
             series += 1
